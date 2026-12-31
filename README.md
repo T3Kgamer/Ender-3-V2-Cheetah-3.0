@@ -1,3 +1,9 @@
+Connect the Ender 3 V2 DWIN screen to the EXP3 header on the Cheetah 3.0
+<p>
+  <img src="misc/20250412_040906.jpg" alt="First image" width="49%">
+  <img src="misc/dcff19a1-2dd3-4113-9dc3-9745e34b696f.jpg" alt="Second image" width="49%">
+</p>
+
 <p align="center"><img src="buildroot/share/pixmaps/logo/marlin-outrun-nf-500.png" height="250" alt="MarlinFirmware's logo" /></p>
 
 <h1 align="center">Marlin 3D Printer Firmware</h1>
