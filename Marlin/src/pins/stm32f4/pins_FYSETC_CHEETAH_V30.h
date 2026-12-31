@@ -45,7 +45,7 @@
   #error "You need to set jumper to 5V for BLTouch, then comment out this line to proceed."
   #define SERVO0_PIN                        PA0   // PROBE
 #elif !defined(Z_MIN_PROBE_PIN)
-  #define Z_MIN_PROBE_PIN                   PA0
+  #define Z_MIN_PROBE_PIN                   PC4   // idk why this was PA0 but it's PC4 on the schematic
 #endif
 
 //
@@ -214,10 +214,30 @@
 
 #if HAS_WIRED_LCD
 
-  #define BEEPER_PIN                 EXP1_10_PIN
-  #define BTN_ENC                    EXP1_09_PIN
+  //#define BEEPER_PIN                 EXP1_10_PIN
+  //#define BTN_ENC                    EXP1_09_PIN
 
-  #if ENABLED(CR10_STOCKDISPLAY)
+  #if ANY(HAS_DWIN_E3V2, IS_DWIN_MARLINUI, DWIN_VET6_CREALITY_LCD) // Added Ender-3 V2 Screen
+
+  /**         Ender-3 V2 Screen
+  *                 -----
+  *      (NC) PC6  | 1 2 | PC12 (NC)
+  * (DWIN_RX) PC10 | 3 4 | PB14 (BTN_ENC)     - Green and Yellow wires are flipped!
+  * (DWIN_TX) PC11   5 6 | PB13 (BEEPER)
+  * (BTN_EN2) PB12 | 7 8 | PB15 (BTN_EN1)
+  *            GND | 9 10| 5V
+  *                 -----
+  *                 EXP3
+  */
+    #define BTN_ENC                     EXP1_05_PIN
+    #define BTN_EN1                     EXP1_08_PIN
+    #define BTN_EN2                     EXP1_07_PIN
+    #define BEEPER_PIN                  EXP1_06_PIN
+
+    #define USART3_TX_PIN                        PC10
+    #define USART3_RX_PIN                        PC11
+
+  #elif ENABLED(CR10_STOCKDISPLAY)
 
     #define LCD_PINS_RS              EXP1_07_PIN
 
